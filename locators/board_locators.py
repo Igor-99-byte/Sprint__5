@@ -42,7 +42,7 @@ class LoginPageLocators:
     LOGIN_BUTTON = (By.XPATH, "//button[contains(text(),'Войти')]")
 
     # Сообщение об ошибке (появляется при невалидных данных)
-    ERROR_MESSAGE = (By.CSS_SELECTOR, "body > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(6) > form:nth-child(1) > div:nth-child(2) > div:nth-child(1) > span:nth-child(2)")
+    ERROR_MESSAGE = (By.XPATH, "//span[contains(text(),'Логин или пароль неверны')]")
     
     # Поле "Почта" формы с ошибкой (подсвечиваются красным при ошибке)
     ERROR_FIELD = (By.CLASS_NAME, "input_inputError__fLUP9")
@@ -64,7 +64,7 @@ class AdvertisementPageLocators:
     CATEGORY_DROPDOWN = (By.CSS_SELECTOR, "div[class='createListing_inputRow__fmwXw'] div[class='dropDownMenu_input__itKtw'] button[type='button']")
     
     # Выпадающий список "Город"
-    CITY_DROPDOWN = (By.CSS_SELECTOR, "body > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(4) > div:nth-child(1) > button:nth-child(2) > svg:nth-child(1) > path:nth-child(1)")
+    CITY_DROPDOWN = (By.XPATH, "//button[@class='dropDownMenu_arrowUp__I25Xq dropDownMenu_noDefault__wSKsP']//*[name()='svg']")
     
     # Радиокнопка "Новый" в разделе "Состояние товара"
     CONDITION_RADIO_NEW = (By.XPATH, "//label[contains(text(),'Новый')]")

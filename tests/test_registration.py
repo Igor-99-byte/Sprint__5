@@ -1,18 +1,14 @@
-import time
-import random
-import string
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.board_locators import MainPageLocators, LoginPageLocators
+from urls.urls import BASE_URl
+from helpers.generate_email import generate_email
 
-
-def generate_email():
-    return f"test_{''.join(random.choices(string.ascii_lowercase, k=6))}_{int(time.time())}@example.com"
 
 
 class TestRegistration:
     def test_successful_registration(self, driver):
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         # Нажать кнопку "Вход и регистрация"
         login_button = WebDriverWait(driver, 10).until(
@@ -56,7 +52,7 @@ class TestRegistration:
         assert username.text == "User."
 
     def test_invalid_email_registration(self, driver):
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         login_button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(MainPageLocators.LOGIN_BUTTON)
@@ -71,7 +67,7 @@ class TestRegistration:
         email_input = WebDriverWait(driver, 10).until(
             EC.visibility_of_element_located(LoginPageLocators.EMAIL_INPUT)
         )
-        email_input.send_keys("invalid_email")
+        email_input.send_keys("invalid1_email")
         
         create_button = WebDriverWait(driver, 10).until(
             EC.visibility_of_element_located(LoginPageLocators.CREATE_ACCOUNT_BUTTON)
@@ -91,7 +87,7 @@ class TestRegistration:
     def test_existing_user_registration(self, driver):
         existing_email = "testirovanie55@mail.ru"
         
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         login_button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(MainPageLocators.LOGIN_BUTTON)

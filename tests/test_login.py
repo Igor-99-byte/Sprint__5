@@ -1,11 +1,12 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.board_locators import MainPageLocators, LoginPageLocators
+from urls.urls import BASE_URl
 
 
 class TestLogin:
     def test_successful_login(self, driver):
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         login_button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(MainPageLocators.LOGIN_BUTTON)

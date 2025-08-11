@@ -1,0 +1,1 @@
+BASE_URl = "https://qa-desk.stand.praktikum-services.ru/"

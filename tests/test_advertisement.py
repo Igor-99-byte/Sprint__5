@@ -1,11 +1,12 @@
 from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 from locators.board_locators import MainPageLocators, LoginPageLocators, AdvertisementPageLocators
+from urls.urls import BASE_URl
 
 
 class TestAdvertisement:
     def test_unauthorized_create_ad(self, driver):
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         create_ad_button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(MainPageLocators.CREATE_AD_BUTTON)
@@ -19,7 +20,7 @@ class TestAdvertisement:
 
     def test_authorized_create_ad(self, driver):
         # Логинимся
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(BASE_URl)
         
         login_button = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(MainPageLocators.LOGIN_BUTTON)
